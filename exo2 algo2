@@ -1,0 +1,65 @@
+Procédure dot_product(v1, v2 : tableaux de réels, n : entier, ps : réel)
+Variables
+    i : entier
+Début
+    ps ← 0
+    Pour i de 0 à n-1 faire
+        ps ← ps + (v1[i] * v2[i])
+    FinPour
+Fin
+
+Algorithme Test_Orthogonalite
+Variables
+    v1, v2 : tableaux de réels
+    ps : réel
+    n, k : entiers
+
+Début
+    Lire n      // dimension des vecteurs
+    Lire k      // nombre de couples de vecteurs
+
+    Pour i de 1 à k faire
+        Lire v1, v2
+        Appeler dot_product(v1, v2, n, ps)
+
+        Si ps = 0 alors
+            Afficher "Les vecteurs sont orthogonaux"
+        Sinon
+            Afficher "Les vecteurs ne sont pas orthogonaux"
+        FinSi
+    FinPour
+Fin
+
+Fonction dot_product(v1, v2 : tableaux de réels, n : entier) : réel
+Variables
+    ps : réel
+    i : entier
+Début
+    ps ← 0
+    Pour i de 0 à n-1 faire
+        ps ← ps + (v1[i] * v2[i])
+    FinPour
+    Retourner ps
+Fin
+
+Algorithme Test_Orthogonalite_Fonction
+Variables
+    v1, v2 : tableaux de réels
+    ps : réel
+    n, k : entiers
+
+Début
+    Lire n
+    Lire k
+
+    Pour i de 1 à k faire
+        Lire v1, v2
+        ps ← dot_product(v1, v2, n)
+
+        Si ps = 0 alors
+            Afficher "Les vecteurs sont orthogonaux"
+        Sinon
+            Afficher "Les vecteurs ne sont pas orthogonaux"
+        FinSi
+    FinPour
+Fin

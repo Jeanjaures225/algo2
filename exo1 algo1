@@ -1,0 +1,38 @@
+Algorithme Somme_Elements_Distincts
+Variables
+    T1, T2 : tableaux d’entiers
+    i, j : entiers
+    somme : entier
+    trouve : booléen
+
+Début
+    somme ← 0
+
+    // Parcours du premier tableau
+    Pour i de 0 à longueur(T1)-1 faire
+        trouve ← faux
+        Pour j de 0 à longueur(T2)-1 faire
+            Si T1[i] = T2[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+        Si trouve = faux alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // Parcours du deuxième tableau
+    Pour i de 0 à longueur(T2)-1 faire
+        trouve ← faux
+        Pour j de 0 à longueur(T1)-1 faire
+            Si T2[i] = T1[j] alors
+                trouve ← vrai
+            FinSi
+        FinPour
+        Si trouve = faux alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher "La somme des éléments distincts est :", somme
+Fin
